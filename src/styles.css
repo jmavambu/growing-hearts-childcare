@@ -1,0 +1,9 @@
+@import './styles/base.css';
+@import './styles/header.css';
+@import './styles/hero.css';
+@import './styles/programs.css';
+@import './styles/gallery-about.css';
+@import './styles/steps-faq.css';
+@import './styles/contact.css';
+@import './styles/footer.css';
+@import './styles/responsive.css';

@@ -1,0 +1,366 @@
+/* =========================================================
+   Growing Hearts Childcare — styles
+   ========================================================= */
+
+:root {
+  --ink: #33232b;
+  --ink-soft: #66535c;
+  --ink-faint: #8c7880;
+  --cream: #fbf5ea;
+  --cream-deep: #f4eadc;
+  --paper: #fffdf8;
+  --white: #ffffff;
+
+  --pink: #e64c7b;
+  --pink-deep: #c93461;
+  --pink-soft: #fbe3ea;
+  --pink-mist: #fdf1f4;
+
+  --teal: #1ca4a4;
+  --teal-deep: #0e7375;
+  --teal-dark: #0b4f52;
+  --teal-soft: #ddf2ef;
+
+  --sun: #f4b33d;
+  --sun-deep: #d89322;
+  --sun-soft: #fdefd2;
+
+  --leaf: #7c9a4a;
+  --leaf-soft: #e9f0da;
+
+  --plum: #5b3968;
+  --plum-soft: #efe5f3;
+
+  --night: #2f1d2d;
+  --night-soft: #3a2437;
+  --border: rgba(51, 35, 43, 0.09);
+
+  --shadow-soft: 0 24px 60px -30px rgba(51, 35, 43, 0.3);
+  --shadow-card: 0 20px 44px -32px rgba(51, 35, 43, 0.36);
+
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito Sans Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --container: 1200px;
+  --gutter: 24px;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal-deep);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding: clamp(76px, 9vw, 124px) 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 800;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Typography helpers ---------- */
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.3vw, 3.7rem);
+  font-weight: 640;
+  font-variation-settings: 'SOFT' 65, 'WONK' 1, 'opsz' 90;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.accent-pink {
+  color: var(--pink);
+}
+
+.accent-teal {
+  color: var(--teal-deep);
+}
+
+.accent-sun {
+  color: var(--sun);
+}
+
+.italic {
+  font-style: italic;
+  font-variation-settings: 'SOFT' 95, 'WONK' 1, 'opsz' 90;
+  font-weight: 560;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.155em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+}
+
+.eyebrow svg {
+  color: var(--pink);
+  flex: none;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(28, 164, 164, 0.16);
+  flex: none;
+}
+
+.eyebrow-light {
+  color: var(--sun);
+}
+
+.eyebrow-light .eyebrow-dot {
+  background: var(--sun);
+  box-shadow: 0 0 0 4px rgba(244, 179, 61, 0.2);
+}
+
+.section-lead {
+  margin-top: 20px;
+  max-width: 56ch;
+  font-size: clamp(1.04rem, 1.35vw, 1.16rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.d1 {
+  transition-delay: 0.08s;
+}
+
+.d2 {
+  transition-delay: 0.16s;
+}
+
+.d3 {
+  transition-delay: 0.24s;
+}
+
+.d4 {
+  transition-delay: 0.32s;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0.92rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn svg {
+  flex: none;
+}
+
+.btn-sm {
+  padding: 0.72rem 1.15rem;
+  font-size: 0.87rem;
+}
+
+.btn-lg {
+  padding: 1.04rem 1.72rem;
+  font-size: 1rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--pink);
+  color: #fff;
+  box-shadow:
+    0 14px 28px -14px rgba(230, 76, 123, 0.8),
+    inset 0 -3px 0 rgba(89, 14, 41, 0.16);
+}
+
+.btn-primary:hover {
+  background: var(--pink-deep);
+  box-shadow:
+    0 18px 30px -14px rgba(201, 52, 97, 0.8),
+    inset 0 -3px 0 rgba(89, 14, 41, 0.16);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(51, 35, 43, 0.12);
+  box-shadow: 0 10px 24px -18px rgba(51, 35, 43, 0.4);
+}
+
+.btn-secondary:hover {
+  color: var(--teal-deep);
+  border-color: rgba(14, 115, 117, 0.4);
+}
+
+.btn-sun {
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow:
+    0 14px 26px -16px rgba(244, 179, 61, 0.9),
+    inset 0 -3px 0 rgba(125, 79, 4, 0.14);
+}
+
+.btn-sun:hover {
+  background: #f8c25a;
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.48);
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+}
+
