@@ -17,8 +17,8 @@ export function About() {
               src="/images/director.webp"
               alt="Amy Boykin, director of Growing Hearts Childcare, standing beside the colorful Growing Hearts wall sign."
               loading="lazy"
-              width="440"
-              height="726"
+              width="340"
+              height="561"
             />
           </div>
           <span className="about-name">
