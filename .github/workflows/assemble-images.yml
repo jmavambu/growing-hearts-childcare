@@ -1,0 +1,35 @@
+name: Assemble image parts
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    if: contains(github.event.head_commit.message, '[assemble]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode parts into images
+        run: |
+          python3 - <<'PY'
+          import base64, glob, os, re
+          groups = {}
+          for p in sorted(glob.glob('public/images/parts/*.b64')):
+              name = re.sub(r'\.\d+\.b64$', '', os.path.basename(p))
+              groups.setdefault(name, []).append(p)
+          for name, parts in groups.items():
+              data = ''.join(open(p).read().strip() for p in parts)
+              open(f'public/images/{name}', 'wb').write(base64.b64decode(data))
+              print(name, os.path.getsize(f'public/images/{name}'))
+          PY
+          rm -rf public/images/parts
+          rm .github/workflows/assemble-images.yml
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/images .github
+          git diff --cached --quiet || git commit -m "Add classroom photos"
+          git push
