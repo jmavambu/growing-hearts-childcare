@@ -38,8 +38,8 @@ export function Gallery() {
               src="/images/classroom-paint.webp"
               alt="A teacher and toddler work together on a dot painting activity at a yellow classroom table."
               loading="lazy"
-              width="640"
-              height="800"
+              width="500"
+              height="625"
             />
             <figcaption>Dot painting in the toddler room</figcaption>
           </figure>
@@ -49,8 +49,8 @@ export function Gallery() {
               src="/images/classroom-smile.webp"
               alt="A young child smiles with their chin resting on their hands at a classroom table."
               loading="lazy"
-              width="640"
-              height="800"
+              width="500"
+              height="625"
             />
             <figcaption>A happy learner</figcaption>
           </figure>
@@ -75,8 +75,8 @@ export function Gallery() {
               src="/images/classroom-play.webp"
               alt="Toddlers and a teacher have fun with dot painting and cotton-swab crafts at a blue table."
               loading="lazy"
-              width="640"
-              height="800"
+              width="500"
+              height="625"
             />
             <figcaption>Hands-on fun for our 2s and up</figcaption>
           </figure>

@@ -85,8 +85,8 @@ export function Hero() {
             <img
               src="/images/classroom-paint.webp"
               alt="A teacher helps a young child with a dot painting activity at a bright yellow table."
-              width="640"
-              height="800"
+              width="500"
+              height="625"
               fetchPriority="high"
             />
           </figure>
@@ -95,8 +95,8 @@ export function Hero() {
             <img
               src="/images/classroom-smile.webp"
               alt="A smiling young child resting their chin in their hands at a classroom table."
-              width="640"
-              height="800"
+              width="500"
+              height="625"
             />
           </figure>
 

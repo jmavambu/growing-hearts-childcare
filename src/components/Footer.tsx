@@ -25,8 +25,8 @@ export function Footer() {
             <img
               src="/images/logo.png"
               alt="Growing Hearts Childcare — Love big, Shine bright"
-              width="340"
-              height="332"
+              width="300"
+              height="293"
             />
           </a>
           <p>
